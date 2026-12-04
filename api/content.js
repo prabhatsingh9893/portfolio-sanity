@@ -1,4 +1,4 @@
-﻿const pageIds = new Set(['index', 'about', 'education', 'experience', 'award', 'publications', 'scholars', 'uil']);
+const pageIds = new Set(['index', 'about', 'education', 'experience', 'award', 'publications', 'scholars', 'uil']);
 const query = '*[_id == $id][0]{browserTitle,sections[]{fields[]{_key,kind,"value":coalesce(sharedPhoto->original,value),"alt":coalesce(sharedPhoto->alt,alt),"photo":coalesce(sharedPhoto->photo.asset->url,photo.asset->url)}},entries[]{title,subtitle,description,imageAlt,link,"image":image.asset->url,"attachment":attachment.asset->url}}';
 
 export default async function handler(request, response) {
@@ -9,8 +9,8 @@ export default async function handler(request, response) {
   const slug = request.query.page;
   if (!pageIds.has(slug)) return response.status(404).json({ error: 'Unknown page' });
 
-  const project = process.env.SANITY_PROJECT_ID;
-  const dataset = process.env.SANITY_DATASET || 'production';
+  const project = process.env.SANITY_STUDIO_PROJECT_ID || process.env.SANITY_PROJECT_ID;
+  const dataset = process.env.SANITY_STUDIO_DATASET || process.env.SANITY_DATASET || 'production';
   if (!/^[a-z0-9]+$/.test(project || '') || !/^[a-z0-9_-]+$/.test(dataset)) {
     return response.status(503).json({ error: 'Sanity is not configured' });
   }

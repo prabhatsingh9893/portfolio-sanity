@@ -4,3 +4,5 @@ studio/dist/
 studio/.sanity/
 .vercel/
 .env*
+/dist/
+/studio/.env*
