@@ -1,4 +1,4 @@
-﻿(() => {
+(() => {
   'use strict';
 
   function safeUrl(value, protocols) {
@@ -69,7 +69,7 @@
     document.querySelectorAll('[data-cms-image]').forEach(element => {
       const field = fields.get(element.dataset.cmsImage);
       const value = safeUrl(field?.photo || field?.value, ['https:', 'http:']);
-      if (value) element.setAttribute('src', value);
+      if (value && element.getAttribute('src') !== value) element.setAttribute('src', value);
       if (typeof field?.alt === 'string') element.alt = field.alt;
     });
 
@@ -77,7 +77,8 @@
       const field = fields.get(element.dataset.cmsUrl);
       const isLink = element.tagName === 'A';
       const value = safeUrl(field?.value, isLink ? ['https:', 'http:', 'mailto:', 'tel:'] : ['https:']);
-      if (value) element.setAttribute(isLink ? 'href' : 'src', value);
+      const attribute = isLink ? 'href' : 'src';
+      if (value && element.getAttribute(attribute) !== value) element.setAttribute(attribute, value);
     });
 
     if (page.browserTitle) document.title = page.browserTitle;
