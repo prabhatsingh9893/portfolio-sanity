@@ -62,7 +62,8 @@
       if (typeof field?.value === 'string' && original?.nodeType === Node.TEXT_NODE) {
         const leading = original.data.match(/^\s*/)[0];
         const trailing = original.data.match(/\s*$/)[0];
-        original.data = leading + field.value + trailing;
+        const nextValue = leading + field.value + trailing;
+        if (original.data !== nextValue) original.data = nextValue;
       }
     }
 
@@ -70,7 +71,7 @@
       const field = fields.get(element.dataset.cmsImage);
       const value = safeUrl(field?.photo || field?.value, ['https:', 'http:']);
       if (value && element.getAttribute('src') !== value) element.setAttribute('src', value);
-      if (typeof field?.alt === 'string') element.alt = field.alt;
+      if (typeof field?.alt === 'string' && element.alt !== field.alt) element.alt = field.alt;
     });
 
     document.querySelectorAll('[data-cms-url]').forEach(element => {
