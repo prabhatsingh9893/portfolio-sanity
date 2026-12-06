@@ -95,7 +95,9 @@
 
   const slug = document.body.dataset.cmsPage;
   if (slug) {
-    fetch('/api/content?page=' + encodeURIComponent(slug))
+    const endpoint = new URL(document.body.dataset.cmsApi || '/api/content', location.href);
+    endpoint.searchParams.set('page', slug);
+    fetch(endpoint)
       .then(response => response.ok ? response.json() : null)
       .then(page => { if (page) applyContent(page); })
       .catch(() => { /* Keep the original portfolio visible during a content service outage. */ });

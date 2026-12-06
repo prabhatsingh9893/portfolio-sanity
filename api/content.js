@@ -6,6 +6,7 @@ export default async function handler(request, response) {
     response.setHeader('Allow', 'GET');
     return response.status(405).end();
   }
+  response.setHeader('Access-Control-Allow-Origin', 'https://prabhatsingh9893.github.io');
   const slug = request.query.page;
   if (!pageIds.has(slug)) return response.status(404).json({ error: 'Unknown page' });
 
