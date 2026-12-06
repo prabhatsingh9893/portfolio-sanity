@@ -78,6 +78,9 @@
       const field = fields.get(element.dataset.cmsUrl);
       const isLink = element.tagName === 'A';
       const value = safeUrl(field?.value, isLink ? ['https:', 'http:', 'mailto:', 'tel:'] : ['https:']);
+      // Keep the HTML fallback when an older Sanity value points to a missing section.
+      if (isLink && value?.startsWith('#') && value.length > 1 &&
+          !document.getElementById(value.slice(1))) return;
       const attribute = isLink ? 'href' : 'src';
       if (value && element.getAttribute(attribute) !== value) element.setAttribute(attribute, value);
     });
