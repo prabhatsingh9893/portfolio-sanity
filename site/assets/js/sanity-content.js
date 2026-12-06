@@ -85,7 +85,11 @@
       if (value && element.getAttribute(attribute) !== value) element.setAttribute(attribute, value);
     });
 
-    if (page.browserTitle) document.title = page.browserTitle;
+    const browserTitle = typeof page.browserTitle === 'string' ? page.browserTitle.trim() : '';
+    // Imported pages share one legacy title. Prefer the page-specific title until it is edited.
+    if (browserTitle && browserTitle.toUpperCase() !== 'DR. SURABHI MEHROTRA') {
+      document.title = browserTitle;
+    }
     renderEntries(page.entries);
   }
 

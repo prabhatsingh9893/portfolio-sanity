@@ -1,12 +1,16 @@
 import assert from 'node:assert/strict';
-import { access, cp, readFile } from 'node:fs/promises';
+import { access, cp, readFile, writeFile } from 'node:fs/promises';
 import { parse } from 'parse5';
 
 const site = new URL('../dist/', import.meta.url);
 await access(new URL('index.html', site));
 await access(new URL('publications.html', site));
 await cp(new URL('../studio/dist/', import.meta.url), new URL('studio/', site), { recursive: true });
-const html = await readFile(new URL('studio/index.html', site), 'utf8');
+const studioPage = new URL('studio/index.html', site);
+const studioHtml = await readFile(studioPage, 'utf8');
+const html = studioHtml.replace('</head>', '<meta name="robots" content="noindex"></head>');
+assert.notEqual(html, studioHtml, 'Studio needs a head element for the noindex directive.');
+await writeFile(studioPage, html);
 const scripts = [];
 function walk(node) {
   if (node.tagName === 'script') {
